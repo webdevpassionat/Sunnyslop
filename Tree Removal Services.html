@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Slope LLC - Client Mockup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+    
+        :root {
+            --davey-green: #007221; /* Primary Dark Green */
+            --davey-light-green: #2C9E44; /* Secondary/Top Bar Green */
+            --davey-orange:orange; /* Search Button/CTA Accent */
+            --border-gray: #ccc;
+            --light-text: #fff;
+            --dark-t    ext: #181717;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+        /* --- CSS VARIABLES (SUNNY SLOPE THEME COLORS) --- */
+/* --- CSS VARIABLES (SUNNY SLOPE THEME COLORS) --- */
+/* --- CSS VARIABLES (SUNNY SLOPE THEME COLORS) --- */
+/* --- CSS VARIABLES (SUNNY SLOPE THEME COLORS) --- */
+/* --- CSS VARIABLES (SUNNY SLOPE THEME COLORS) --- */
+:root {
+    --main-dark-green: #385a22;  /* Dark Green from logo */
+    --accent-light-green: #79ac22; /* Lighter green for hover/icons */
+    --accent-orange: orange;    /* Bright Orange for the button/accents */
+    --main-theme-blue: #098f14;  /* Dark Blue for top bar */
+
+    --white-text: #ffffff;
+    --dark-text: #333333;
+    --light-gray-bg: #f5f5f5; 
+    --border-gray: #dddddd;
+}
+
+/* GENERAL STRUCTURE */
+.header-container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+/* **CRITICAL LIST RESET** */
+.header ul, .header ol, .main-nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+.icon {
+    margin-right: 5px;
+    font-size: 0.9em; 
+}
+
+
+/* --- 1. TOP UTILITY ROW (Dark Blue Bar with Contact Info) --- */
+.top-utility-row {
+    background-color: var(--main-theme-blue); 
+    padding: 8px 0;
+    color: var(--white-text);
+}
+.top-links-container {
+    display: flex;
+    justify-content: flex-end; 
+}
+.utility-controls {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+}
+.contact-item {
+    margin-left: 25px;
+}
+.contact-item a {
+    color: var(--white-text);
+    transition: color 0.2s;
+}
+.contact-item a:hover {
+    color: var(--accent-orange);
+}
+.phone-number-top {
+    font-weight: bold;
+}
+
+
+/* --- 2. MIDDLE LOGO ROW (White Background) --- */
+.middle-logo-row {
+    background-color: var(--white-text);
+    padding: 20px 0 10px;
+}
+.logo-container {
+    text-align: center; 
+}
+.main-logo-style {
+    font-size: 2.5rem;
+    color: var(--main-dark-green);
+    font-weight: 800;
+}
+
+
+/* --- 3. BOTTOM NAV ROW (Main Navigation Bar - Balanced Layout) --- */
+.bottom-nav-row {
+    background-color: var(--white-text);
+    border-top: 1px solid var(--border-gray);
+    padding: 5px 0;
+}
+
+/* **THE MAIN ALIGNMENT CONTAINER** */
+.main-header-content-holder {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* NAVIGATION LINKS CONTAINER */
+.main-nav {
+    flex-grow: 1; 
+}
+
+/* **THE CRITICAL BALANCE FIX (Using the gap property)** */
+.header .main-header-content-holder ul {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+.header .main-header .menu-wrapper>ul {
+    /* **The key property for balanced spacing** */
+    gap: 1rem; 
+    padding: 0;
+    justify-content: flex-start;
+}
+
+/* MAIN NAVIGATION LINKS (Anchor tags) */
+.main-nav a {
+    color: var(--dark-text);
+    font-weight: 500;
+    font-size: 1rem;
+    display: block; 
+    padding: 10px 0; 
+    transition: all 0.2s;
+}
+.main-nav a:hover, .main-nav li:hover a {
+    color: var(--accent-orange);
+}
+
+/* GET A QUOTE BUTTON */
+.quote-button {
+    flex-shrink: 0; 
+    align-self: center; 
+    background-color: var(--accent-orange);
+    color: var(--white-text);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+.quote-button:hover {
+    background-color: #e67e22;
+}
+
+
+/* --- DROPDOWN MENU STYLES (Functionality & Appearance) --- */
+/* --- DROPDOWN MENU STYLES (Functionality & Appearance) --- */
+
+/* 1. Initially hidden state (Must be present) */
+.dropdown-menu {
+    display: none !important; /* Added !important to ensure it starts hidden */
+    position: absolute;
+    top: 100%; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    background-color: var(--white-text);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    border-top: 3px solid var(--accent-orange);
+    /* Make sure this is commented out or removed from the base state: display: flex; */
+}
+
+/* 2. **THE FINAL FIX: FORCE OPEN ON HOVER** */
+/* This rule is highly specific and should override everything */
+.main-nav ul li:hover > .dropdown-menu { display: flex !important; }
+
+/* ... (Rest of your CSS code remains the same) ... */
+
+/* Dropdown Content Accents */
+.dropdown-menu h3 {
+    color: var(--main-dark-green);
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--border-gray);
+}
+.dropdown-menu-grid li a:hover {
+    background-color: var(--accent-light-green);
+    color: var(--white-text);
+}
+.location-details strong {
+    color: var(--accent-orange);
+}
+.dropdown-menu-column {
+    padding: 15px;
+    border-right: 1px solid var(--border-gray);
+    flex-grow: 1;
+}
+.offerings-col {
+    border-right: none;
+}
+.dropdown-menu-grid {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+        /* ================================================= */
+        /* --- 3. MAIN CONTENT & SIDEBAR LAYOUT (NEW DESIGN) --- */
+        /* ================================================= */
+    /* --- Root Variables (Ensure these are defined at the top of your stylesheet) --- */
+:root {
+    /* Using the colors from our previous successful exchanges */
+    --main-dark-green: #375249; 
+    --accent-orange: #f28c28; 
+    --accent-light-green: #7e948c; 
+    --white-text: #ffffff;
+}
+
+/* --- Hero Banner Section Styling --- */
+/* --- Root Variables (For consistency) --- */
+/* --- Root Variables (For consistency) --- */
+:root {
+  --main-dark-green: #375249;
+  --accent-orange: #f28c28;
+  --white-text: #ffffff;
+  --light-gray-text: #cccccc;
+}
+
+/* --- Keyframe Animation for Subtle Background Movement (Ripples) --- */
+@keyframes subtle-ripple {
+  0% { transform: scale(1.0); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.95; }
+  100% { transform: scale(1.0); opacity: 1; }
+}
+
+/* --- HERO BANNER SECTION STYLES --- */
+.hero-banner-section {
+  background-color: var(--main-dark-green);
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  color: var(--white-text);
+  padding: 80px 0 0;
+  min-height: 450px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Animated Pseudo-Element for Ripple Effect --- */
+.hero-banner-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+  animation: subtle-ripple 15s ease-in-out infinite alternate; /* smooth continuous motion */
+  will-change: transform, opacity;
+}
+
+/* --- Ensure Text/Content is on top of the animation --- */
+.hero-banner-section .header-container,
+.contact-marquee {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-banner-section .header-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* --- TEXT VISIBILITY AND ALIGNMENT FIXES --- */
+.hero-banner-section h1 {
+  color: white;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-banner-section .lead,
+.hero-banner-section p {
+  text-align: center;
+  color: var(--light-gray-text);
+  font-size: 1.3rem;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* --- STYLISH BUTTON FIX (Improved Shape, Depth, and Hover) --- */
+.primary-cta-banner {
+  background: linear-gradient(135deg, var(--accent-orange), #e67e22);
+  color: var(--white-text);
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.8px;
+  display: inline-block;
+  border: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Button Subtle Glow Animation --- */
+.primary-cta-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.3), transparent);
+  transition: all 0.4s ease;
+}
+
+.primary-cta-banner:hover::after {
+  left: 100%;
+}
+
+.primary-cta-banner:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+/* --- Marquee/Ticker Bar Fix --- */
+.contact-marquee {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white-text);
+  padding: 10px 0;
+  overflow: hidden;
+  font-size: 1.1rem;
+  margin-top: 40px;
+}
+
+.contact-marquee .marquee-text {
+  color: var(--white-text);
+  font-weight: 700;
+}
+
+
+        /* Main 2-Column Layout */
+        .main-page-layout { 
+            display: flex; 
+            gap: 30px; 
+            max-width: 1200px; 
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .content-area { 
+            flex: 3; 
+            min-width: 0; 
+            background-color: var(--white-text); 
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+        /* --- Root Variables (Ensure these are defined once at the top of your stylesheet) --- */
+:root {
+    --main-dark-green: #375249; 
+    --accent-light-green: #7e948c; /* The subtle green accent color */
+    --accent-orange: #f28c28; 
+    --light-gray-bg: #f7f7f7;
+}
+
+/* --- Trust Points Grid: Two Columns, Outline, and Card Style --- */
+
+/* 1. Set up the two-column grid */
+.trust-points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.trust-point {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.trust-point:hover {
+    transform: translateY(-5px);
+}
+
+.trust-point h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.trust-point p {
+    font-size: 14px;
+    color: #555;
+}
+.services-section {
+  background: #f7faf7; /* light natural green hint */
+  padding: 80px 20px;
+  font-family: 'Poppins', sans-serif;
+  color: #2e3d2f;
+}
+
+.services-section h2 {
+  text-align: center;
+  color: #1f451f;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.service-card h4 {
+  color: #1f451f;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.service-card p {
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.additional-services,
+.benefits-list {
+  margin: 20px 0 40px;
+  padding-left: 20px;
+}
+
+.additional-services li,
+.benefits-list li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 20px;
+}
+
+.additional-services li::before,
+.benefits-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+#pricing {
+  margin-top: 50px;
+  text-align: center;
+  color: #145214;
+}
+
+p {
+  max-width: 850px;
+  margin: 0 auto 30px;
+  text-align: left;
+  color: #3d4d3d;
+}
+
+
+        .sidebar-area { 
+            flex: 1; 
+            min-width: 280px; 
+            max-width: 300px;
+        }
+        
+        /* Sticky Sidebar */
+        .sticky-sidebar {
+            position: sticky;
+            top: 20px; 
+            background: var(--white-text); 
+            border-radius: 8px; 
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            border: 1px solid var(--border-gray); 
+        }
+        .sidebar-title {
+            background-color: var(--main-theme-blue); 
+            color: var(--white-text);
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            padding: 15px 20px; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px; 
+        }
+        .sidebar-menu li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px; 
+            color: var(--dark-text); 
+            font-weight: 500;
+            border-top: 1px solid var(--border-gray); 
+            transition: all 0.3s ease; 
+        }
+        .sidebar-menu li:first-child a { border-top: none; }
+        .sidebar-menu li a:hover {
+            background-color: var(--light-gray-bg); 
+            color: var(--main-dark-green); 
+            transform: translateX(3px); 
+        }
+        .sidebar-menu .active-service a { 
+            background-color: var(--light-gray-bg); 
+            color: var(--accent-light-green); 
+            font-weight: 700;
+            border-left: 5px solid var(--accent-light-green); 
+            padding-left: 15px; 
+            transform: translateX(0); 
+        }
+        .sidebar-menu i { color: var(--border-gray); }
+        .sidebar-menu .active-service a i { color: var(--accent-light-green); }
+
+        /* Sidebar CTA/Contact Card */
+        .contact-sidebar-card {
+            background-color: var(--main-dark-green); 
+            color: var(--white-text);
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .contact-sidebar-card h4 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            color: var(--accent-light-green);
+        }
+        .contact-sidebar-card p {
+             color: rgba(255, 255, 255, 0.8);
+             margin-bottom: 20px;
+             font-size: 0.95rem;
+        }
+        .cta-button-sidebar {
+            background-color: var(--accent-orange);
+            color: var(--white-text);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background-color 0.2s;
+            display: block;
+        }
+        .cta-button-sidebar:hover {
+            background-color: #e67e22;
+        }
+
+        /* Content Specific Styling */
+   /* --- CSS for FAQ Accordion --- */
+
+.faq-section-container {
+    max-width: 800px;
+    margin: 30px auto 60px;
+    padding: 0 20px;
+}
+
+.faq-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden; /* Important for clean open/close transition */
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.faq-question {
+    /* Clickable area styling */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    background-color: #f7f7f7;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--main-dark-green); /* Question text color */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 2. HOVER EFFECT: Changes color when hovered */
+.faq-question:hover {
+    background-color: var(--accent-orange);
+    color: var(--white-text); /* Highlight text becomes white */
+}
+
+.faq-question .icon {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 0.3s;
+}
+
+/* Styles for when the FAQ is active (open) */
+.faq-item.active .faq-question {
+    background-color: var(--accent-orange);
+    color: var(--white-text);
+}
+.faq-item.active .faq-question .icon {
+    transform: rotate(45deg); /* Turns the '+' into an 'x' or a closed angle */
+}
+
+
+/* 1. DROP-DOWN STYLING: Hidden by default */
+.faq-answer {
+    /* This makes the answer collapse and open smoothly */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.faq-answer p {
+    padding: 15px 20px 20px;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--dark-text);
+    border-left: 3px solid var(--accent-orange); /* Using the accent color for the border */
+}
+        /* ======== CLIENT FEEDBACK SECTION ======== */
+.client-feedback {
+    background-color: #f2f8f3; /* light greenish background */
+    border-left: 5px solid #2e7d32; /* green accent line */
+    padding: 25px 30px;
+    margin: 50px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    max-width: 700px;
+}
+
+.client-feedback h3 {
+    color: #2e7d32; /* dark green heading */
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.client-feedback p {
+    font-style: italic;
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Small responsive tweak */
+@media(max-width:768px) {
+    .client-feedback {
+        padding: 20px;
+        margin: 30px 0;
+    }
+    .client-feedback h3 {
+        font-size: 1.3rem;
+    }
+    .client-feedback p {
+        font-size: 1rem;
+    }
+}
+
+        /* ========================================= */
+        /* --- 4. FOOTER STYLES (User Provided - UNCHANGED) --- */
+        /* ========================================= */
+        /* (Footer CSS copied exactly from user input, using the variable mapping above) */
+        footer {
+    background-color: var(--dark-text);
+    color: #fff;
+}
+
+.enterprise-grid-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 60px 0;
+    gap: 30px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.enterprise-col {
+    flex: 1 1 180px;
+}
+
+.col-main-heading {
+    color: var(--davey-light-green);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.enterprise-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.enterprise-col li {
+    margin-bottom: 10px;
+}
+
+.enterprise-col a {
+    color: #bbb;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.enterprise-col a:hover {
+    color: var(--davey-orange);
+}
+
+.footer-secondary-bar {
+    padding: 30px 0;
+}
+
+.secondary-content-wrapper {
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.brand-and-address {
+    max-width: 450px; 
+    flex-shrink: 0; 
+}
+
+.footer-brand-logo {
+    color: var(--davey-light-green); 
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.brand-and-address p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #bbb;
+    margin-bottom: 5px;
+}
+
+.address-text {
+    margin-top: 15px;
+    font-weight: 300;
+}
+
+.social-and-contact {
+    margin-top: 30px; 
+}
+
+.social-and-contact p {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 10px; 
+    font-size: 1.1rem;
+}
+
+.social-icons-enterprise a {
+    font-size: 1.6rem; 
+    margin-right: 15px; 
+    margin-left: 0; 
+    color: var(--davey-light-green);
+    transition: color 0.3s;
+}
+
+.social-icons-enterprise a:hover {
+    color: var(--davey-orange);
+}
+
+.map-embed-container {
+    flex-grow: 1; 
+    min-width: 350px;
+    border: 3px solid var(--davey-light-green);
+    overflow: hidden;
+}
+.map-embed-container iframe {
+    display: block;
+}
+
+.copyright-bar-enterprise {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.copyright-content-enterprise {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright-content-enterprise p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #777;
+    order: 2;
+}
+
+.legal-links-enterprise {
+    order: 1;
+}
+
+.legal-links-enterprise a {
+    color: #777;
+    font-size: 0.85rem;
+    margin-right: 20px;
+    transition: color 0.3s;
+}
+
+.legal-links-enterprise a:hover {
+    color: #fff;
+}
+
+
+@media (max-width: 992px) {
+    .enterprise-grid-container {
+        justify-content: space-around;
+        text-align: center;
+    }
+    .enterprise-col {
+        flex: 1 1 45%;
+    }
+    .enterprise-col ul {
+        text-align: center;
+    }
+    .secondary-content-wrapper {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .brand-and-address {
+        text-align: center;
+        max-width: 100%;
+    }
+    .social-and-contact {
+        margin-top: 20px;
+    }
+    .social-icons-enterprise {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+    }
+    .map-embed-container {
+        width: 100%;
+        min-width: unset;
+        margin-top: 20px;
+    }
+    .copyright-content-enterprise {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .legal-links-enterprise {
+        order: 2;
+    }
+    .copyright-content-enterprise p {
+        order: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .enterprise-grid-container {
+        flex-direction: column;
+    }
+    .enterprise-col {
+        flex: 1 1 100%;
+        margin-bottom: 20px;
+    }
+    .legal-links-enterprise a {
+        display: block;
+        margin: 5px 0;
+    }
+}
+/* ... (Keep your existing max-width: 600px media queries) ... */
+    </style>
+
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny Slope LLC - Professional Header</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJdU44d7uT2z0fP4FwFvH4hI5yF44H4725wT7j/V+K96+A5W5yA==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* CSS will go here (See Section 2 below) */
+    </style>
+</head>
+<body>
+
+<header class="header final-header-design">
+    
+    <div class="top-utility-row top-header-content-holder"> 
+        <div class="header-container top-links-container">
+            <div class="utility-controls contact-controls">
+                
+                <span class="contact-item">
+                    <a href="#"><i class="fa-solid fa-map-marker-alt icon"></i>KANSAS: Kansas City, KS - SW</a>
+                </span>
+                
+                <span class="contact-item">
+                    <a href="mailto:info@sunnyslopellc.com"><i class="fa-solid fa-envelope icon"></i> info@sunnyslopellc.com</a>
+                </span>
+                
+                <span class="contact-item phone-number-top">
+                    <a href="tel:8889134268"><i class="fa-solid fa-phone icon"></i> (888) 913-4268</a>
+                </span>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="middle-logo-row">
+        <div class="header-container logo-container">
+            <div class="logo-text main-logo-style">Sunny Slope LLc</div> 
+        </div>
+    </div>
+
+    <div class="bottom-nav-row main-header"> 
+        <div class="header-container main-header-content-holder">
+            
+            <nav class="main-nav menu-wrapper">
+                <ul class="navbar"> 
+                    <li><a href="#">Home</a></li>
+                    
+                    <li>
+                        <a href="#">Services <span class="dropdown-icon">▼</span></a>
+                        <div class="dropdown-menu service-dropdown-style"> 
+                             <div class="dropdown-menu-column service-info-col">
+                                <h3>About Our Services</h3>
+                                <div class="services-description">
+                                    <p>Contact us today for a free estimate. We are licensed and insured.</p>
+                                    <p>We service the following towns in Kansas and areas surrounding them: Salina, Herington, Marion, Hillsboro, Hope, Elmo, Roxbury, and Gypsum.</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-menu-column offerings-col">
+                                <h3>Our Offerings</h3>
+                                <ul class="dropdown-menu-grid">
+                                    <li><a href="#"><i class="fa-solid fa-tree icon-small"></i> Tree<br>Removal</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-scissors icon-small"></i> Tree<br>Trimming</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-truck-moving icon-small"></i> Brush<br>Hauling</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-compact-disc icon-small"></i> Stump<br>Grinding</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-fire icon-small"></i> Firewood</a></li>
+                                    <li><a href="#"><i class="fa-solid fa-hand-scissors icon-small"></i> Lawn Mowing<br>& Trimming</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <a href="#">Locations <span class="dropdown-icon">▼</span></a>
+                        <div class="dropdown-menu location-dropdown">
+                            <div class="dropdown-menu-column full-width-col">
+                                <h3>Our Service Areas</h3>
+                                <div class="location-list">
+                                    <div class="location-item">
+                                        <div class="location-name"><i class="fa-solid fa-map-pin icon-xs"></i> KANSAS: Wichita</div>
+                                        <div class="location-details">1802 N Washington Ave, Wichita, KS 67214<br>**(316) 234-0056**</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div class="location-name"><i class="fa-solid fa-map-pin icon-xs"></i> KANSAS: Kansas City, KS - SW</div>
+                                        <div class="location-details">8250 Cole Parkway, Shawnee, KS 66227<br>**(913) 308-3791**</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div class="location-name"><i class="fa-solid fa-map-pin icon-xs"></i> MISSOURI: Kansas City, MO - North</div>
+                                        <div class="location-details">5030 Waukomis Dr Ste B, Kansas City, MO 64151<br>**(816) 281-6536**</div>
+                                    </div>
+                                    <div class="location-item">
+                                        <div class="location-name"><i class="fa-solid fa-map-pin icon-xs"></i> IOWA: Davenport</div>
+                                        <div class="location-details">3100 Hickory Grove Rd, Davenport, IA 52806<br>**(563) 219-7188**</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li><a href="#">Resources <span class="dropdown-icon">▼</span></a></li>
+                    <li><a href="#">About <span class="dropdown-icon">▼</span></a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#" class="quote-button">GET A QUOTE</a>
+        </div>
+    </div>
+</header>
+
+<main class="page-content">
+    
+    <section class="hero-banner-section">
+        <div class="header-container">
+                        <h1>Tree Trimming Services in Kansas City</h1>
+            
+                        <p class="lead">Reliable and Affordable Tree Care for Your Home or Business</p>
+            
+                        <p>Well trimmed trees make your property look better. SUNNY SLOPE LLC offers the best tree trimming service in Kansas City, keeping your trees strong, healthy, and beautifully balanced. Whether you need regular trimming, tree pruning, or full branch removal, our team handles it efficiently.</p>
+            
+                        <a href="#" class="primary-cta-banner">Request a free estimate today</a>
+        </div>
+
+                <div class="contact-marquee">
+            <marquee behavior="scroll" direction="left" scrollamount="12">
+                <span class="marquee-text">
+                    <b>CONTACT US ON FOR:</b> KANSAS: Kansas City, KS &bull; info@sunnyslopellc.com &bull; (888) 913-4268 &bull; KANSAS: Kansas City, KS &bull; info@sunnyslopellc.com &bull; (888) 913-4268
+                </span>
+            </marquee>
+        </div>
+    </section>
+    
+        <section class="services-list-area">
+            </section>
+</main>
+    <div class="main-page-layout">
+        
+        <div class="sidebar-area">
+            <div class="sticky-sidebar">
+                <div class="sidebar-title">Our Services</div>
+                <ul class="sidebar-menu">
+                    <li class="active-service"><a href="#trimming-services"><i class="fa-solid fa-scissors"></i> Tree Trimming <i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="#removal-services"><i class="fa-solid fa-tree"></i> Tree Removal <i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="#stump-grinding"><i class="fa-solid fa-compact-disc"></i> Stump Grinding <i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="#bush-care"><i class="fa-solid fa-hand-scissors"></i> Shrub & Bush Care <i class="fa-solid fa-angle-right"></i></a></li>
+                    <li><a href="#firewood"><i class="fa-solid fa-fire"></i> Firewood <i class="fa-solid fa-angle-right"></i></a></li>
+                </ul>
+            </div>
+            
+            <div class="contact-sidebar-card">
+                <h4>Get Your FREE Estimate</h4>
+                <p>Ready to improve your landscape? We offer no-obligation, on-site estimates.</p>
+                <a href="tel:8889134268" class="cta-button-sidebar"><i class="fa-solid fa-phone"></i> Call (888) 913-4268</a>
+                <a href="#" class="cta-button-sidebar" style="margin-top: 10px; background-color: var(--accent-light-green);">Request Quote Online</a>
+            </div>
+        </div>
+
+        <div class="content-area">
+            
+     <div class="trust-points-section-wrapper">
+    <h2 class="trust-section-heading">Why Homeowners Trust Sunny Slope LLC for Tree Trimming</h2>
+    
+    <p class="trust-section-lead">A local tree service company built on trust, safety, and quality work. Every member of our crew is trained to handle tree trimming Kansas City residents rely on with precision and care.</p>
+    
+    <div class="trust-points-grid">
+        <div class="trust-point">
+            <h3>Experienced and Efficient Crew</h3>
+            <p>
+        </div>
+        <div class="trust-point">
+            <h3>Certified Arborists with Real Knowledge</h3>
+        
+        </div>
+        <div class="trust-point">
+            <h3>Fair Pricing and Transparent Estimates</h3>
+            
+        </div>
+        <div class="trust-point">
+            <h3>Complete Cleanup and Debris Removal</h3>
+           
+        </div>
+        <div class="trust-point">
+            <h3>Licensed, Insured and Committed to Satisfaction</h3>
+    
+        </div>
+        <div class="trust-point">
+            <h3>Customer Satisfaction Guaranteed</h3>
+            
+        </div>
+    </div>
+</div>
+            <section class="client-feedback container">
+    <div class="feedback-card">
+        <h3>Client Feedback</h3>
+        <p>"Clients trust SUNNY SLOPE LLC because of clear communication, quality work, and a perfect cleanup every time."</p>
+    </div>
+</section>
+<section id="tree-services" class="services-section">
+  <div class="container">
+    <h2 id="trimming-services">
+      SUNNY SLOPE LLC Tree Trimming & Pruning Services
+    </h2>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <h4>Standard Tree Trimming</h4>
+        <p>Maintain strong, balanced trees with expert trimming that removes overgrowth and improves airflow for a healthier, vibrant landscape.</p>
+      </div>
+
+      <div class="service-card">
+        <h4>Tree Pruning for Tree Health</h4>
+        <p>Protect your trees with precise pruning that targets weak or diseased branches to boost strength, growth, and long-term vitality.</p>
+      </div>
+
+      <div class="service-card">
+        <h4>Crown Reduction and Tree Shaping</h4>
+        <p>Shape your trees naturally while reducing heavy canopy weight, improving structure balance and enhancing your property’s look.</p>
+      </div>
+
+      <div class="service-card">
+        <h4>Branch Removal and Deadwood Removal</h4>
+        <p>Remove unsafe or damaged branches quickly to keep your home, yard, and family safe from storm or breakage risks.</p>
+      </div>
+
+      <div class="service-card">
+        <h4>Tree Cutting and Tree Removal</h4>
+        <p id="removal-services">When a tree becomes hazardous or unhealthy, we handle safe cutting, removal, and stump grinding for a clean, smooth finish.</p>
+      </div>
+    </div>
+
+    <h2 id="bush-care">Additional Tree Care Services</h2>
+    <p>SUNNY SLOPE LLC goes beyond trimming to take care of your entire landscape. Every job is done using professional tree trimming tools and handled with your safety and property in mind.</p>
+
+    <ul class="additional-services">
+      <li>Hedge trimming and shrub trimming</li>
+      <li>Tree pruning and shaping for elm tree and maple tree varieties</li>
+      <li>Tree health assessments and long-term tree maintenance</li>
+      <li>Crown reduction for large trees</li>
+      <li>Mulch installation and bush care</li>
+      <li>Stump grinding and cleanup</li>
+    </ul>
+
+    <h2 id="pricing">Fair Pricing and Free Estimates</h2>
+    <p>Every tree and yard is unique. <strong>SUNNY SLOPE LLC</strong> offers free, on-site estimates with clear and fair pricing. Our certified arborist will inspect your trees, discuss your goals, and give you a detailed bid before any work begins.</p>
+
+    <h2>Importance of Tree Trimming for a Healthy and Safe Landscape</h2>
+    <ul class="benefits-list">
+      <li><strong>Strengthens</strong> your trees by removing weak branches before harsh weather, preventing costly damage.</li>
+      <li><strong>Safeguards</strong> your roof, fence, and backyard by eliminating risky overhanging limbs that could fall.</li>
+      <li><strong>Stimulates</strong> fresh, balanced growth for healthier trees and a vibrant landscape year after year.</li>
+      <li><strong>Shields</strong> your trees from disease and pests with timely trimming that encourages long-lasting health.</li>
+      <li><strong>Enhances</strong> your property’s beauty and value with neat, well-shaped trees that stand out in the neighborhood.</li>
+    </ul>
+    <p>Knowing the best time to trim trees in Kansas can make a big difference in your tree's health. Our arborists will guide you on the right schedule for your property.</p>
+  </div>
+</section>
+            <h2 id="faqs" style="text-align: center; color: var(--main-dark-green); margin-top: 50px;">
+    FAQ’s
+</h2>
+
+<section class="faq-section-container">
+    
+    <div class="faq-item">
+        <h4 class="faq-question">
+            How much does tree trimming cost?
+            <span class="icon">+</span>
+        </h4>
+        <div class="faq-answer">
+            <p>Costs depend on your tree size, location, and condition. We provide free estimates before starting any work.</p>
+        </div>
+    </div>
+    
+    <div class="faq-item">
+        <h4 class="faq-question">
+            How often should trees be trimmed?
+            <span class="icon">+</span>
+        </h4>
+        <div class="faq-answer">
+            <p>Most trees need trimming every one to three years, depending on their growth rate and condition.</p>
+        </div>
+    </div>
+    
+    <div class="faq-item">
+        <h4 class="faq-question">
+            Can I trim trees myself?
+            <span class="icon">+</span>
+        </h4>
+        <div class="faq-answer">
+            <p>It is safer to hire a professional tree service in Kansas. Improper trimming can damage the tree and create safety risks.</p>
+        </div>
+    </div>
+    
+    <div class="faq-item">
+        <h4 class="faq-question">
+            What is the best time to trim trees in Kansas?
+            <span class="icon">+</span>
+        </h4>
+        <div class="faq-answer">
+            <p>Late winter or early spring is best, but we can handle emergency trimming year-round.</p>
+        </div>
+    </div>
+    
+    <div class="faq-item">
+        <h4 class="faq-question">
+            Do you offer full cleanup after trimming?
+            <span class="icon">+</span>
+        </h4>
+        <div class="faq-answer">
+            <p>Yes, we remove all branches, debris, and wood chips so your yard is left clean and ready to enjoy.</p>
+        </div>
+    </div>
+    
+    <div class="faq-item">
+        <h4 class="faq-question">
+            Do you provide tree removal and stump services?
+            <span class="icon">+</span>
+        </h4>
+        <div class="faq-answer">
+            <p>Yes, we offer safe tree removal, stump grinding, and stump removal for a smooth and clear yard.</p>
+        </div>
+    </div>
+
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Select all the clickable question elements
+    const questions = document.querySelectorAll('.faq-question');
+
+    questions.forEach(question => {
+        question.addEventListener('click', function() {
+            // Get the parent .faq-item of the clicked question
+            const parentItem = this.closest('.faq-item');
+            
+            // Get the answer element within this item
+            const answer = parentItem.querySelector('.faq-answer');
+
+            // 3. AUTOMATICALLY CLOSE OTHERS (Accordion Logic)
+            // If the current item is NOT already active, close all others
+            if (!parentItem.classList.contains('active')) {
+                // Close all other open FAQ items
+                questions.forEach(q => {
+                    const item = q.closest('.faq-item');
+                    if (item.classList.contains('active')) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer').style.maxHeight = 0;
+                    }
+                });
+            }
+
+            // 1. OPEN/CLOSE THE CURRENT ITEM
+            // Toggle the 'active' class on the parent item
+            parentItem.classList.toggle('active');
+
+            // Adjust max-height for the smooth transition effect
+            if (parentItem.classList.contains('active')) {
+                // Set max-height to the actual scroll height for smooth opening
+                answer.style.maxHeight = answer.scrollHeight + "px";
+            } else {
+                // Set max-height to 0 to close it
+                answer.style.maxHeight = 0;
+            }
+        });
+    });
+});
+</script>
+            
+            <h2 style="text-align: center; margin-top: 50px;">Schedule Your Tree Trimming Today</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 30px;">Keep your trees healthy, your property safe, and your yard looking great. Call **SUNNY SLOPE LLC** today for your free tree trimming estimate or request a quote online.</p>
+            <p style="text-align: center;">
+                <a href="#" class="primary-cta-banner">GET YOUR FREE ESTIMATE NOW</a>
+            </p>
+            <p style="text-align: center; color: var(--main-dark-green); margin-top: 30px; font-weight: 500;">Tree trimming Kansas City done right by the experts at Sunny Slope LLC.</p>
+
+        </div> 
+    </div>
+</main>
+
+<footer>
+    <div class="header-container enterprise-grid-container">
+        <div class="enterprise-col">
+            <h4 class="col-main-heading">Residential Services</h4>
+            <ul>
+                <li><a href="#">Tree Trimming & Pruning</a></li>
+                <li><a href="#">Emergency Tree Service</a></li>
+                <li><a href="#">Cabling & Bracing</a></li>
+                <li><a href="#">Plant Health Care</a></li>
+                <li><a href="#">Lawn Fertilization</a></li>
+            </ul>
+        </div>
+        <div class="enterprise-col">
+            <h4 class="col-main-heading">Commercial Solutions</h4>
+            <ul>
+                <li><a href="#">Commercial Tree Care</a></li>
+                <li><a href="#">Utility Line Clearance</a></li>
+                <li><a href="#">Environmental Consulting</a></li>
+                <li><a href="#">Stormwater Management</a></li>
+                <li><a href="#">Find a Local Office</a></li>
+            </ul>
+        </div>
+        <div class="enterprise-col">
+            <h4 class="col-main-heading">About Sunny Slope</h4>
+            <ul>
+                <li><a href="#">Company History</a></li>
+                <li><a href="#">Our Certified Team</a></li>
+                <li><a href="#">Careers & Training</a></li>
+                <li><a href="#">Client Success Stories</a></li>
+                <li><a href="#">Newsroom & Media</a></li>
+            </ul>
+        </div>
+        <div class="enterprise-col">
+            <h4 class="col-main-heading">Knowledge Center</h4>
+            <ul>
+                <li><a href="#">Expert Blog</a></li>
+                <li><a href="#">Insect & Disease Guide</a></li>
+                <li><a href="#">Seasonal Care Videos</a></li>
+                <li><a href="#">FAQ & Resources</a></li>
+                <li><a href="#">Arborist Insights</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-secondary-bar">
+        <div class="header-container secondary-content-wrapper">
+            <div class="brand-and-address">
+                <div class="footer-brand-logo">Sunny Slope LLC</div>
+                <p>The Certified Tree Expert Company</p>
+                <p class="address-text">
+                    <strong>Corporate Headquarters</strong><br>
+                    123 Tree Care Lane, Wichita, Kansas 67201
+                </p>
+                <div class="social-and-contact">
+                    <p>Stay Connected With Us!</p>
+                    <div class="social-icons-enterprise">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a> 
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-embed-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d152395.73815858608!2d-97.3828956890625!3d37.697415170367295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87ba4791e846387d%3A0x67909353995f54cc!2sWichita%2C%20KS!5e0!3m2!1sen!2sus!4v1698246720165!5m2!1sen!2sus" 
+                    width="100%" 
+                    height="250" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright-bar-enterprise">
+        <div class="header-container copyright-content-enterprise">
+            <div class="legal-links-enterprise">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Notice At Collection</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Corporate Information</a>
+            </div>
+            <p>© <span id="current-year-enterprise"></span> Sunny Slope LLC. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Script for footer copyright year (copied from user input)
+        const yearElement = document.getElementById('current-year-enterprise');
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+    });
+</script>
+
+</body>
+</html>
